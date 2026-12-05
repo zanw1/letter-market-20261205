@@ -9,7 +9,7 @@
 // index.html. Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -22,9 +22,17 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Rebuild the output from scratch, so a second run writes byte-identical
-// files instead of layering over the first run's leftovers.
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
+// files instead of layering over the first run's leftovers. Clear the
+// directory's contents instead of removing the directory itself: in the
+// grading sandbox /output is a mount point the program cannot delete
+// (rmSync on it fails with EACCES and the run exits 1).
+if (existsSync(out)) {
+  for (const entry of readdirSync(out)) {
+    rmSync(join(out, entry), { recursive: true, force: true });
+  }
+} else {
+  mkdirSync(out, { recursive: true });
+}
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
