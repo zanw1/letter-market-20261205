@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Letter Market — a word game where letters have prices. Build words, sell them while they are hot, and bank $100 in 10 days.">
+<title>Letter Market — buy low, spell high</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <h1>LETTER MARKET</h1>
+      <p class="tagline">Buy low. Spell high. Letters have prices — sell words while they are hot.</p>
+    </div>
+    <div class="meters">
+      <div class="meter"><span class="meter-label">COINS</span><span id="coins" class="meter-value">$0</span></div>
+      <div class="meter"><span class="meter-label">DAY</span><span id="day" class="meter-value">1 / 10</span></div>
+      <div class="meter target"><span class="meter-label">TARGET $100</span><div id="targetbar"><div id="targetfill"></div></div></div>
+    </div>
+  </header>
+
+  <div id="ticker" role="status">Welcome to the Letter Market! Prices move after every sale — watch the ticker.</div>
+
+  <main id="board">
+    <section id="playcol">
+      <div id="hand-label">YOUR STALL — 7 LETTER TILES · CLICK A TILE OR TYPE ITS LETTER</div>
+      <div id="hand"></div>
+      <div id="builder-label">WORD ON THE COUNTER</div>
+      <div id="builder"><span id="builder-empty">Click tiles or type to build a word (3+ letters)…</span></div>
+      <div id="preview">—</div>
+      <div id="actions">
+        <button id="btn-sell" class="primary">SELL WORD ⏎</button>
+        <button id="btn-clear">CLEAR ⌫</button>
+        <button id="btn-swap">SWAP 3 TILES · $2</button>
+        <button id="btn-how">HOW TO PLAY ?</button>
+        <button id="btn-mute" aria-label="Toggle sound">🔊</button>
+      </div>
+      <div id="feedback" role="status"></div>
+    </section>
+
+    <aside id="sidecol">
+      <div class="panel" id="receipt-panel">
+        <h2>LAST SALE — RECEIPT</h2>
+        <div id="receipt"><p class="dim">No sale yet. Sell your first word and the receipt itemises every letter's price.</p></div>
+      </div>
+      <div class="panel" id="log-panel">
+        <h2>MARKET LOG</h2>
+        <ol id="log"></ol>
+      </div>
+      <div class="panel" id="twist-panel">
+        <h2>THE TWIST</h2>
+        <p>Every sale moves the market: letters you sell <b>crash</b>, the rest drift, and one letter <b>spikes ×2</b>. The ticker warns you one day ahead — hold the spiking letter and sell it dear.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="overlay" class="show">
+    <div id="overlay-card"></div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
